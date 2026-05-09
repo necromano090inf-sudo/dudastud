@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DUDA STUDIO CRIATIVO • Dashboard Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --bege:   #D1C9B4;
+  --taupe:  #C0B3A3;
+  --pink:   #E04883;
+  --pink2:  #f26ca5;
+  --blue:   #89A8BC;
+  --bg:     #F5F2EE;
+  --surface:#FFFFFF;
+  --text:   #1E1A18;
+  --muted:  #8A8178;
+  --border: #E6E0D8;
+  --shadow: 0 2px 24px rgba(30,26,24,.07);
+  --shadow-lg: 0 8px 48px rgba(30,26,24,.12);
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --sidebar-w: 300px;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 20px;
+  z-index: 100;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* brand */
+.brand {
+  padding: 0 6px 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--pink);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.brand-icon svg { width:22px; height:22px; fill:white; }
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.brand p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+/* nav */
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: var(--transition);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, var(--pink), var(--pink2));
+  opacity: 0;
+  transition: opacity var(--transition);
+  border-radius: var(--r-sm);
+}
+
+.nav-item:hover::before,
+.nav-item.active::before { opacity: 1; }
+
+.nav-item:hover,
+.nav-item.active { color: white; transform: translateX(3px); }
+
+.nav-item .nav-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: background var(--transition);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item.active .nav-icon,
+.nav-item:hover .nav-icon { background: rgba(255,255,255,.2); }
+
+.nav-item .nav-text { position: relative; z-index: 1; }
+
+.nav-item .nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: background var(--transition);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item.done .nav-dot { background: #57c77a; }
+.nav-item.active .nav-dot,
+.nav-item:hover .nav-dot { background: rgba(255,255,255,.6); }
+
+/* mini progress in sidebar */
+.sidebar-progress {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.sidebar-progress-track {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sidebar-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--pink2));
+  border-radius: 999px;
+  width: 0%;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── MAIN ────────────────────────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOPBAR ──────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245,242,238,.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.topbar-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.badge-pink {
+  background: rgba(224,72,131,.1);
+  color: var(--pink);
+}
+
+.badge-blue {
+  background: rgba(137,168,188,.15);
+  color: var(--blue);
+}
+
+/* ── PAGE CONTENT ────────────────────────────────────────── */
+.content {
+  padding: 40px;
+  flex: 1;
+}
+
+/* ── STEP PAGES ──────────────────────────────────────────── */
+.step-page {
+  display: none;
+  animation: fadeSlide .35s ease;
+}
+
+.step-page.active { display: block; }
+
+@keyframes fadeSlide {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink2) 50%, #f7a4c3 100%);
+  border-radius: var(--r-lg);
+  padding: 52px 52px 52px 52px;
+  color: white;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.hero-bg-circle1 {
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  pointer-events: none;
+}
+
+.hero-bg-circle2 {
+  position: absolute;
+  left: 40%;
+  bottom: -80px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .8;
+  margin-bottom: 16px;
+}
+
+.hero h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  max-width: 580px;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.7;
+  opacity: .9;
+  max-width: 520px;
+}
+
+/* hero progress */
+.hero-progress {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-progress-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,.25);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hero-progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 999px;
+  width: 0%;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+.hero-progress-pct {
+  font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  opacity: .95;
+  white-space: nowrap;
+}
+
+/* ── STAT CARDS ──────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--pink2));
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.stat-card:hover::after { opacity: 1; }
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ── SECTION CARD ────────────────────────────────────────── */
+.section-card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 36px 38px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.section-icon.pink { background: rgba(224,72,131,.1); }
+.section-icon.blue { background: rgba(137,168,188,.15); }
+.section-icon.beige { background: rgba(209,201,180,.3); }
+.section-icon.green { background: rgba(87,199,122,.1); }
+
+.section-meta h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-meta p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ── FORM GRID ───────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full { grid-column: 1 / -1; }
+.field.w3   { grid-column: span 1; }
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: .2px;
+}
+
+label .req {
+  color: var(--pink);
+  margin-left: 3px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: #FAFAF8;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--pink);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(224,72,131,.1);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238A8178' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* paleta color */
+.palette-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 14px 16px;
+  background: #FAFAF8;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.palette-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid rgba(0,0,0,.08);
+  flex-shrink: 0;
+}
+
+.palette-hex {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── UPLOAD ──────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--r-md);
+  padding: 48px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  background: #FAFAF8;
+  overflow: hidden;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--pink);
+  background: rgba(224,72,131,.03);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(224,72,131,.1);
+  border-radius: 16px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-icon svg { width:28px; height:28px; stroke: var(--pink); fill:none; stroke-width:1.5; }
+
+.upload-zone h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.upload-zone p { font-size: 13px; color: var(--muted); }
+
+.upload-zone .upload-types {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.upload-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.files-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  animation: fadeSlide .2s ease;
+}
+
+.file-item-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(224,72,131,.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.file-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-item-size { font-size: 12px; color: var(--muted); }
+
+.file-remove {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 18px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: var(--transition);
+  line-height: 1;
+}
+.file-remove:hover { background: rgba(224,72,131,.1); color: var(--pink); }
+
+/* ── CHECKLIST ───────────────────────────────────────────── */
+.checklist {
+  display: grid;
+  gap: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #FAFAF8;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.check-item:hover { border-color: var(--pink); background: var(--surface); }
+
+.check-item.checked {
+  border-color: #57c77a;
+  background: rgba(87,199,122,.05);
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.check-item.checked .check-box {
+  background: #57c77a;
+  border-color: #57c77a;
+}
+
+.check-box svg {
+  width: 12px;
+  height: 12px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--transition);
+}
+
+.check-item.checked .check-box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.check-text {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.check-item.checked .check-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.check-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.check-badge.required {
+  background: rgba(224,72,131,.1);
+  color: var(--pink);
+}
+
+.check-badge.optional {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+/* checklist progress */
+.checklist-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--bege), var(--taupe));
+  border-radius: var(--r-sm);
+  margin-bottom: 20px;
+}
+
+.checklist-progress-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.checklist-progress-sub { font-size: 12px; color: rgba(30,26,24,.6); }
+
+/* ── LINKS AREA ──────────────────────────────────────────── */
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #FAFAF8;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.link-card:hover {
+  border-color: var(--pink);
+  background: var(--surface);
+  color: var(--pink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.link-card .link-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(224,72,131,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* ── SUMMARY ─────────────────────────────────────────────── */
+.summary-box {
+  background: #FAFAF8;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 28px 30px;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--text);
+  min-height: 200px;
+  margin-top: 20px;
+  font-family: var(--font-body);
+}
+
+.summary-box.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.summary-box.empty .empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: .5;
+}
+
+/* ── ACTION BUTTONS ──────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: var(--r-sm);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  letter-spacing: .2px;
+  text-decoration: none;
+}
+
+.btn svg { width:18px; height:18px; flex-shrink:0; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  color: white;
+  box-shadow: 0 4px 16px rgba(224,72,131,.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(224,72,131,.4);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  box-shadow: 0 4px 16px rgba(37,211,102,.3);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,.4);
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px 16px rgba(137,168,188,.3);
+}
+
+.btn-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(137,168,188,.4);
+}
+
+/* step nav buttons */
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.step-counter {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── TOAST ───────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--text);
+  color: white;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn .3s ease;
+  pointer-events: auto;
+}
+
+.toast.success { background: #1a7a3c; }
+.toast.error   { background: #a32020; }
+
+@keyframes toastIn {
+  from { opacity:0; transform: translateY(12px) scale(.95); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  to { opacity:0; transform: translateY(12px) scale(.95); }
+}
+
+/* ── DIVIDER ─────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+}
+
+/* ── WELCOME SPECIFIC ────────────────────────────────────── */
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.welcome-feature {
+  padding: 24px;
+  background: #FAFAF8;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border);
+  transition: var(--transition);
+}
+
+.welcome-feature:hover {
+  border-color: var(--pink);
+  background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.welcome-feature-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.welcome-feature h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.welcome-feature p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-palette {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,.08);
+}
+
+/* ── MOBILE MENU TOGGLE ──────────────────────────────────── */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pink);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(224,72,131,.4);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .links-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    transition: left var(--transition);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open { left: 0; }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,26,24,.4);
+    z-index: 99;
+  }
+
+  .sidebar-overlay.open { display: block; }
+
+  .main { margin-left: 0; }
+
+  .topbar { padding: 16px 20px; }
+
+  .topbar-title { font-size: 17px; }
+
+  .content { padding: 20px; }
+
+  .hero { padding: 32px 28px; }
+  .hero h2 { font-size: 32px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+
+  .stats { grid-template-columns: 1fr; }
+  .welcome-grid { grid-template-columns: 1fr; }
+  .links-grid { grid-template-columns: 1fr; }
+
+  .section-card { padding: 24px 22px; }
+
+  .actions { gap: 8px; }
+  .btn { padding: 12px 16px; font-size: 13px; }
+
+  .mobile-toggle { display: flex; }
+
+  footer { flex-direction: column; gap: 10px; padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero h2 { font-size: 26px; }
+  .stat-value { font-size: 30px; }
+  .actions { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+}
+
+/* ── REQUIRED FIELD INDICATOR ────────────────────────────── */
+input:required:not(:placeholder-shown):invalid,
+input[type="email"]:not(:placeholder-shown):invalid {
+  border-color: rgba(224,72,131,.5);
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--taupe); }
+
+/* ── AUTOSAVE INDICATOR ──────────────────────────────────── */
+.autosave-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #57c77a;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* ── SUMMARY SECTION HEADING ─────────────────────────────── */
+.summary-section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pink);
+  margin: 20px 0 6px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Sidebar overlay for mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ══ SIDEBAR ═══════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 3c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3zm0 14.2c-2.5 0-4.7-1.3-6-3.2.1-2 4-3 6-3s5.9 1 6 3c-1.3 1.9-3.5 3.2-6 3.2z"/></svg>
+    </div>
+    <h1>DUDA STUDIO<br>CRIATIVO</h1>
+    <p>Dashboard Premium</p>
+  </div>
+
+  <p class="nav-label">Navegação</p>
+
+  <nav class="nav" id="nav">
+    <button class="nav-item active" onclick="goToStep(0)" data-step="0">
+      <span class="nav-icon">✨</span>
+      <span class="nav-text">Boas-vindas</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(1)" data-step="1">
+      <span class="nav-icon">📋</span>
+      <span class="nav-text">Informações Gerais</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(2)" data-step="2">
+      <span class="nav-icon">👶</span>
+      <span class="nav-text">Sobre a Criança</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(3)" data-step="3">
+      <span class="nav-icon">🎉</span>
+      <span class="nav-text">Identidade Visual</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(4)" data-step="4">
+      <span class="nav-icon">📎</span>
+      <span class="nav-text">Uploads & Referências</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(5)" data-step="5">
+      <span class="nav-icon">✅</span>
+      <span class="nav-text">Onboarding</span>
+      <span class="nav-dot"></span>
+    </button>
+    <button class="nav-item" onclick="goToStep(6)" data-step="6">
+      <span class="nav-icon">📄</span>
+      <span class="nav-text">Resumo Final</span>
+      <span class="nav-dot"></span>
+    </button>
+  </nav>
+
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Briefing completo</span>
+      <span id="sidebarPct">0%</span>
+    </div>
+    <div class="sidebar-progress-track">
+      <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="topbarTitle">Boas-vindas</div>
+      <div class="topbar-meta">DUDA STUDIO CRIATIVO — Briefing de Clientes</div>
+    </div>
+    <div class="topbar-right">
+      <span class="badge badge-pink">
+        <span class="autosave-dot"></span>
+        Salvamento automático
+      </span>
+      <span class="badge badge-blue" id="topbarStep">Etapa 1 / 7</span>
+    </div>
+  </header>
+
+  <!-- ── CONTENT ─────────────────────────────────────────── -->
+  <div class="content">
+
+    <!-- ═══ STEP 0: BOAS-VINDAS ═══════════════════════════ -->
+    <div class="step-page active" data-page="0">
+
+      <div class="hero">
+        <div class="hero-bg-circle1"></div>
+        <div class="hero-bg-circle2"></div>
+        <div class="hero-eyebrow">Bem-vindo ao universo da sua festa</div>
+        <h2>Vamos criar algo <em>extraordinário</em> juntos</h2>
+        <p>Este dashboard foi desenvolvido para tornar cada detalhe do seu projeto especial. Preencha cada etapa com carinho — cada resposta nos ajuda a criar uma identidade visual única e inesquecível.</p>
+        <div class="hero-progress">
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="heroProgressFill"></div>
+          </div>
+          <span class="hero-progress-pct" id="heroProgressPct">0%</span>
+        </div>
+      </div>
+
+      <!-- stats -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Progresso do briefing</div>
+          <div class="stat-value" id="statProgress">0%</div>
+          <div class="stat-sub">campos preenchidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Respostas salvas</div>
+          <div class="stat-value" id="statSaved">0</div>
+          <div class="stat-sub">de <span id="statTotal">0</span> campos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Status do projeto</div>
+          <div class="stat-value" style="font-size:22px; padding-top:6px;">Em andamento</div>
+          <div class="stat-sub">última atualização agora</div>
+        </div>
+      </div>
+
+      <!-- features -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon pink">✨</div>
+          <div class="section-meta">
+            <h2>Como funciona este dashboard</h2>
+            <p>Siga as etapas e preencha cada seção no seu tempo</p>
+          </div>
+        </div>
+
+        <div class="welcome-grid">
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">💾</div>
+            <h3>Salvo automaticamente</h3>
+            <p>Suas respostas são salvas em tempo real, sem perder nada.</p>
+          </div>
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">📋</div>
+            <h3>Briefing completo</h3>
+            <p>Todas as perguntas essenciais para criar sua identidade visual dos sonhos.</p>
+          </div>
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">📤</div>
+            <h3>Exportação fácil</h3>
+            <p>Gere um resumo estruturado e envie direto pelo WhatsApp.</p>
+          </div>
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">📎</div>
+            <h3>Envio de referências</h3>
+            <p>Adicione imagens, Pinterest e pastas com inspirações.</p>
+          </div>
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">✅</div>
+            <h3>Checklist de onboarding</h3>
+            <p>Acompanhe cada etapa do processo de forma organizada.</p>
+          </div>
+          <div class="welcome-feature">
+            <div class="welcome-feature-icon">🎨</div>
+            <h3>Design personalizado</h3>
+            <p>Festas, formaturas, batizado, casamento, aniversário e muito mais.</p>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <span class="step-counter">Etapa 1 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(1)">
+            Começar briefing
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 1: INFORMAÇÕES GERAIS ════════════════════ -->
+    <div class="step-page" data-page="1">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon blue">📋</div>
+          <div class="section-meta">
+            <h2>Informações Gerais</h2>
+            <p>Dados de contato e identificação do cliente</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Nome do Responsável <span class="req">*</span></label>
+            <input type="text" data-key="nome_responsavel" placeholder="Seu nome completo" autocomplete="name"/>
+          </div>
+
+          <div class="field">
+            <label>E-Mail <span class="req">*</span></label>
+            <input type="email" data-key="email" placeholder="seu@email.com" autocomplete="email"/>
+          </div>
+
+          <div class="field">
+            <label>Número para Contato <span class="req">*</span></label>
+            <input type="tel" data-key="telefone" placeholder="(00) 00000-0000" autocomplete="tel"/>
+          </div>
+
+          <div class="field">
+            <label>Cidade e Estado <span class="req">*</span></label>
+            <input type="text" data-key="cidade_estado" placeholder="Ex: São Paulo / SP"/>
+          </div>
+
+          <div class="field">
+            <label>Instagram <span class="req">*</span></label>
+            <input type="text" data-key="instagram" placeholder="@seuinstagram"/>
+          </div>
+
+          <div class="field">
+            <label>Data do Evento <span class="req">*</span></label>
+            <input type="date" data-key="data_evento"/>
+          </div>
+
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(0)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 2 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(2)">
+            Próximo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 2: SOBRE A CRIANÇA ═══════════════════════ -->
+    <div class="step-page" data-page="2">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon beige">👶</div>
+          <div class="section-meta">
+            <h2>Sobre a Criança / Bebê</h2>
+            <p>Detalhes especiais do(a) homenageado(a)</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Nome da Criança / Bebê</label>
+            <input type="text" data-key="nome_crianca" placeholder="Nome completo"/>
+          </div>
+
+          <div class="field">
+            <label>Apelido (se houver)</label>
+            <input type="text" data-key="apelido" placeholder="Como chamam carinhosamente"/>
+          </div>
+
+          <div class="field">
+            <label>Iniciais</label>
+            <input type="text" data-key="iniciais" placeholder="Ex: M.L.S."/>
+          </div>
+
+          <div class="field">
+            <label>Sexo</label>
+            <select data-key="sexo">
+              <option value="">Selecione</option>
+              <option>Menino</option>
+              <option>Menina</option>
+              <option>Neutro / Outro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Idade que vai completar</label>
+            <input type="text" data-key="idade" placeholder="Ex: 1 aninho, 15 anos..."/>
+          </div>
+
+          <div class="field full">
+            <label>Algum detalhe fofo ou marcante sobre a criança que você queira compartilhar?</label>
+            <textarea data-key="detalhe_crianca" placeholder="Conte-nos algo especial, um hobby, um jeito de ser, algo que a torna única..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 3 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(3)">
+            Próximo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 3: IDENTIDADE VISUAL ═════════════════════ -->
+    <div class="step-page" data-page="3">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon pink">🎉</div>
+          <div class="section-meta">
+            <h2>Identidade Visual da Festa</h2>
+            <p>Tudo sobre estilo, cores, sensações e personalidade do projeto</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>Nome ou palavra principal a ser trabalhada na identidade</label>
+            <input type="text" data-key="nome_identidade" placeholder="Ex: VALENTINA, AMOR, ARTE..."/>
+          </div>
+
+          <div class="field">
+            <label>Deseja monograma? Se sim, qual estilo?</label>
+            <textarea data-key="monograma" placeholder="Ex: Sim, estilo clássico com florais / Não / Estilo moderno minimalista" style="min-height:90px;"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Deseja mascote na identidade?</label>
+            <select data-key="mascote">
+              <option value="">Selecione</option>
+              <option>Sim — Pacote Mascote & Identidade</option>
+              <option>Sim — Pacote Premium Festa</option>
+              <option>Não</option>
+            </select>
+            <span class="field-hint">Válido para pacotes: Mascote & Identidade e Premium Festa</span>
+          </div>
+
+          <div class="field full">
+            <label>Gostaria de incluir alguma frase, versículo ou mensagem?</label>
+            <textarea data-key="frase" placeholder="Ex: Salmos 127:3, 'Pequena, mas feroz', 'Feita de amor'..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Há elementos obrigatórios que precisam estar na arte?</label>
+            <textarea data-key="elementos_obrigatorios" placeholder="Liste elementos específicos que não podem ficar de fora..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Tema geral da festa</label>
+            <input type="text" data-key="tema" placeholder="Ex: Princesa, Safari, Botânico, Minimalista..."/>
+          </div>
+
+          <div class="field">
+            <label>Estilo desejado</label>
+            <input type="text" data-key="estilo" placeholder="Ex: Romântico, Moderno, Rústico, Luxuoso, Fofo..."/>
+          </div>
+
+          <div class="field">
+            <label>A festa será</label>
+            <input type="text" data-key="tipo_festa" placeholder="Ex: Chá de bebê, Aniversário 1 ano, Quinze anos..."/>
+          </div>
+
+          <div class="field">
+            <label>Cores preferidas para a identidade visual</label>
+            <input type="text" data-key="cores_preferidas" placeholder="Ex: Rosa quartzo, dourado, off-white..."/>
+          </div>
+
+          <div class="field">
+            <label>Alguma cor que deseja evitar?</label>
+            <input type="text" data-key="cores_evitar" placeholder="Cores que não combinam com o estilo desejado..."/>
+          </div>
+
+          <div class="field">
+            <label>Tipografia desejada</label>
+            <input type="text" data-key="tipografia" placeholder="Ex: Script cursiva, serifado clássico, moderno bold..."/>
+          </div>
+
+          <div class="field">
+            <label>Tem alguma marca ou estilo que admira?</label>
+            <input type="text" data-key="inspiracao_marca" placeholder="Marcas, designers, estilos de referência..."/>
+          </div>
+
+          <div class="field full">
+            <label>Referências visuais (Pinterest, Instagram, links)</label>
+            <textarea data-key="referencias_visuais" placeholder="Cole links de Pinterest, Instagram, pastas compartilhadas, ou descreva o estilo visual que mais te encanta..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Quais sensações você gostaria que a identidade transmitisse?</label>
+            <textarea data-key="sensacoes" placeholder="Ex: Acolhimento, elegância, alegria, delicadeza, modernidade, romantismo..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Onde pretende usar a identidade visual?</label>
+            <textarea data-key="uso_identidade" placeholder="Ex: Convites digitais, topo de bolo, painéis, redes sociais, caixinhas, lembrancinhas..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Há símbolos que gostaria de incluir?</label>
+            <textarea data-key="simbolos" placeholder="Ex: Estrelinhas, coroinhas, flores específicas, borboletas, iniciais, animais..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Deseja versões adaptáveis da identidade?</label>
+            <select data-key="versoes_adaptaveis">
+              <option value="">Selecione</option>
+              <option>Sim — quero versões para diferentes formatos</option>
+              <option>Não — apenas o principal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Permite postagem nos stories durante a criação?</label>
+            <select data-key="permite_stories">
+              <option value="">Selecione</option>
+              <option>Sim, pode mostrar</option>
+              <option>Não prefiro privacidade</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Permite compartilhar o projeto finalizado nas redes?</label>
+            <select data-key="permite_redes">
+              <option value="">Selecione</option>
+              <option>Sim, com muito prazer</option>
+              <option>Não, prefiro privacidade</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label>Paleta de cores sugerida pela DUDA STUDIO</label>
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#D1C9B4;"></div>
+              <span class="palette-hex">#D1C9B4</span>
+              <div class="palette-swatch" style="background:#C0B3A3;"></div>
+              <span class="palette-hex">#C0B3A3</span>
+              <div class="palette-swatch" style="background:#E04883;"></div>
+              <span class="palette-hex">#E04883</span>
+              <div class="palette-swatch" style="background:#89A8BC;"></div>
+              <span class="palette-hex">#89A8BC</span>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>Observações, pedidos especiais ou algo que queira reforçar</label>
+            <textarea data-key="observacoes" placeholder="Este é o espaço para compartilhar tudo que não coube nas outras respostas. Pode escrever à vontade!"></textarea>
+          </div>
+
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 4 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(4)">
+            Próximo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 4: UPLOADS ════════════════════════════════ -->
+    <div class="step-page" data-page="4">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon blue">📎</div>
+          <div class="section-meta">
+            <h2>Uploads & Referências</h2>
+            <p>Imagens, arquivos, referências visuais e links</p>
+          </div>
+        </div>
+
+        <!-- upload zone -->
+        <div class="upload-zone" id="dropZone">
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx"/>
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Solte seus arquivos aqui</h3>
+          <p>ou clique para selecionar</p>
+          <div class="upload-types">
+            <span class="upload-tag">PNG</span>
+            <span class="upload-tag">JPG</span>
+            <span class="upload-tag">PDF</span>
+            <span class="upload-tag">DOC</span>
+            <span class="upload-tag">WEBP</span>
+          </div>
+        </div>
+
+        <div class="files-list" id="filesList"></div>
+
+        <div class="divider"></div>
+
+        <!-- links de referência -->
+        <div class="section-header" style="margin-bottom:20px; border-bottom:none; padding-bottom:0;">
+          <div class="section-meta">
+            <h2 style="font-size:20px;">Links de Referência</h2>
+            <p>Cole links de Pinterest, pastas do Drive, perfis do Instagram</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label>Link do Pinterest</label>
+            <input type="url" data-key="link_pinterest" placeholder="https://pinterest.com/..."/>
+          </div>
+          <div class="field full">
+            <label>Link da Pasta Compartilhada (Google Drive / Dropbox)</label>
+            <input type="url" data-key="link_drive" placeholder="https://drive.google.com/..."/>
+          </div>
+          <div class="field full">
+            <label>Outros links de referência</label>
+            <textarea data-key="outros_links" placeholder="Cole aqui outros links de inspiração, perfis do Instagram, sites de referência..."></textarea>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- links importantes fixos -->
+        <div class="section-header" style="margin-bottom:20px; border-bottom:none; padding-bottom:0;">
+          <div class="section-meta">
+            <h2 style="font-size:20px;">Links Importantes</h2>
+            <p>Acesso rápido aos canais da DUDA STUDIO</p>
+          </div>
+        </div>
+
+        <div class="links-grid">
+          <a class="link-card" href="https://instagram.com/dudastudiocriativo" target="_blank">
+            <span class="link-icon">📸</span>
+            Instagram DUDA STUDIO
+          </a>
+          <a class="link-card" href="https://wa.me/5500000000000" target="_blank">
+            <span class="link-icon">💬</span>
+            WhatsApp Atendimento
+          </a>
+          <a class="link-card" href="https://pinterest.com" target="_blank">
+            <span class="link-icon">📌</span>
+            Pinterest Inspirações
+          </a>
+          <a class="link-card" href="https://drive.google.com" target="_blank">
+            <span class="link-icon">📁</span>
+            Google Drive Compartilhado
+          </a>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(3)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 5 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(5)">
+            Próximo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 5: ONBOARDING ═════════════════════════════ -->
+    <div class="step-page" data-page="5">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon green">✅</div>
+          <div class="section-meta">
+            <h2>Checklist de Onboarding</h2>
+            <p>Acompanhe cada etapa do processo do seu projeto</p>
+          </div>
+        </div>
+
+        <div class="checklist-progress">
+          <div style="flex:1;">
+            <div class="checklist-progress-text" id="checklistText">0 de 10 concluídas</div>
+            <div class="checklist-progress-sub">Marque conforme for concluindo cada etapa</div>
+          </div>
+          <div style="font-family:var(--font-display); font-size:32px; font-weight:500;" id="checklistPct">0%</div>
+        </div>
+
+        <div class="checklist" id="checklistItems">
+
+          <div class="check-item" data-check="0" onclick="toggleCheck(0)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Briefing completamente preenchido</span>
+            <span class="check-badge required">Obrigatório</span>
+          </div>
+
+          <div class="check-item" data-check="1" onclick="toggleCheck(1)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Referências visuais enviadas</span>
+            <span class="check-badge required">Obrigatório</span>
+          </div>
+
+          <div class="check-item" data-check="2" onclick="toggleCheck(2)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Contrato assinado</span>
+            <span class="check-badge required">Obrigatório</span>
+          </div>
+
+          <div class="check-item" data-check="3" onclick="toggleCheck(3)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Pagamento da entrada confirmado</span>
+            <span class="check-badge required">Obrigatório</span>
+          </div>
+
+          <div class="check-item" data-check="4" onclick="toggleCheck(4)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Projeto liberado para criação</span>
+            <span class="check-badge required">Obrigatório</span>
+          </div>
+
+          <div class="check-item" data-check="5" onclick="toggleCheck(5)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">1ª apresentação enviada ao cliente</span>
+            <span class="check-badge optional">Processo</span>
+          </div>
+
+          <div class="check-item" data-check="6" onclick="toggleCheck(6)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Revisões aplicadas</span>
+            <span class="check-badge optional">Processo</span>
+          </div>
+
+          <div class="check-item" data-check="7" onclick="toggleCheck(7)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Aprovação final do cliente</span>
+            <span class="check-badge optional">Processo</span>
+          </div>
+
+          <div class="check-item" data-check="8" onclick="toggleCheck(8)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Pagamento final quitado</span>
+            <span class="check-badge optional">Processo</span>
+          </div>
+
+          <div class="check-item" data-check="9" onclick="toggleCheck(9)">
+            <div class="check-box">
+              <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <span class="check-text">Arquivos entregues ao cliente</span>
+            <span class="check-badge optional">Entrega</span>
+          </div>
+
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(4)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 6 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(6)">
+            Ver Resumo Final
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ STEP 6: RESUMO FINAL ═══════════════════════════ -->
+    <div class="step-page" data-page="6">
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-icon pink">📄</div>
+          <div class="section-meta">
+            <h2>Resumo Final Estruturado</h2>
+            <p>Gere, copie ou envie o briefing completo</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="generateSummary()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Gerar Resumo
+          </button>
+          <button class="btn btn-secondary" onclick="copySummary()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar Resumo
+          </button>
+          <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar no WhatsApp
+          </button>
+          <button class="btn btn-blue" onclick="exportTxt()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar .txt
+          </button>
+        </div>
+
+        <div class="summary-box empty" id="summaryBox">
+          <div class="empty-icon">📋</div>
+          <p>Clique em <strong>Gerar Resumo</strong> para criar o briefing estruturado com todas as suas respostas</p>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-secondary" onclick="goToStep(5)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <span class="step-counter">Etapa 7 de 7</span>
+          <button class="btn btn-primary" onclick="goToStep(0)">
+            Início
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <footer>
+    <span>DUDA STUDIO CRIATIVO &copy; Dashboard Premium — Todos os direitos reservados</span>
+    <div class="footer-palette">
+      <div class="footer-dot" style="background:#D1C9B4;"></div>
+      <div class="footer-dot" style="background:#C0B3A3;"></div>
+      <div class="footer-dot" style="background:#E04883;"></div>
+      <div class="footer-dot" style="background:#89A8BC;"></div>
+    </div>
+  </footer>
+
+</div><!-- /main -->
+
+<!-- mobile menu trigger -->
+<button class="mobile-toggle" onclick="toggleSidebar()">Menu de etapas</button>
+
+<!-- toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<script>
+// ── CONFIG ──────────────────────────────────────────────────
+const STEPS_TITLES = [
+  'Boas-vindas',
+  'Informações Gerais',
+  'Sobre a Criança',
+  'Identidade Visual',
+  'Uploads & Referências',
+  'Checklist de Onboarding',
+  'Resumo Final'
+];
+
+const STEP_SECTIONS = {
+  1: '📋 INFORMAÇÕES GERAIS',
+  2: '👶 SOBRE A CRIANÇA / BEBÊ',
+  3: '🎉 IDENTIDADE VISUAL DA FESTA',
+  4: '🔗 LINKS DE REFERÊNCIA',
+};
+
+let currentStep = 0;
+let checkStates = JSON.parse(localStorage.getItem('dsc_checks') || '[]');
+let fileNames = JSON.parse(localStorage.getItem('dsc_files') || '[]');
+
+// ── NAVIGATION ───────────────────────────────────────────────
+function goToStep(n) {
+  const pages = document.querySelectorAll('.step-page');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  pages.forEach(p => p.classList.remove('active'));
+  navItems.forEach(ni => ni.classList.remove('active'));
+
+  pages[n].classList.add('active');
+  navItems[n].classList.add('active');
+
+  currentStep = n;
+
+  document.getElementById('topbarTitle').textContent = STEPS_TITLES[n];
+  document.getElementById('topbarStep').textContent = `Etapa ${n + 1} / 7`;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeSidebar();
+}
+
+// ── SIDEBAR MOBILE ──────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ── PERSISTENCE ─────────────────────────────────────────────
+function saveField(field) {
+  const key = field.dataset.key;
+  if (!key) return;
+  localStorage.setItem('dsc_' + key, field.value);
+}
+
+function loadFields() {
+  document.querySelectorAll('[data-key]').forEach(field => {
+    const val = localStorage.getItem('dsc_' + field.dataset.key);
+    if (val !== null) field.value = val;
+  });
+}
+
+function updateProgress() {
+  const fields = document.querySelectorAll('[data-key]');
+  let filled = 0;
+  fields.forEach(f => { if (f.value && f.value.trim() !== '' && f.value !== 'Selecione') filled++; });
+  const total = fields.length;
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+
+  document.getElementById('heroProgressFill').style.width = pct + '%';
+  document.getElementById('heroProgressPct').textContent = pct + '%';
+  document.getElementById('sidebarProgressFill').style.width = pct + '%';
+  document.getElementById('sidebarPct').textContent = pct + '%';
+  document.getElementById('statProgress').textContent = pct + '%';
+  document.getElementById('statSaved').textContent = filled;
+  document.getElementById('statTotal').textContent = total;
+
+  // mark nav items as done if step has any content
+  markNavDone();
+}
+
+function markNavDone() {
+  const stepFields = {
+    1: ['nome_responsavel','email','telefone','cidade_estado','instagram','data_evento'],
+    2: ['nome_crianca','apelido','iniciais','sexo','idade','detalhe_crianca'],
+    3: ['nome_identidade','tema','estilo','cores_preferidas','sensacoes'],
+    4: ['link_pinterest','link_drive','outros_links'],
+  };
+
+  Object.entries(stepFields).forEach(([step, keys]) => {
+    const allFilled = keys.some(k => {
+      const v = localStorage.getItem('dsc_' + k);
+      return v && v.trim() !== '';
+    });
+    const navItem = document.querySelector(`[data-step="${step}"]`);
+    if (navItem) {
+      navItem.classList.toggle('done', allFilled);
+    }
+  });
+}
+
+// ── AUTOSAVE ON INPUT ────────────────────────────────────────
+document.querySelectorAll('[data-key]').forEach(field => {
+  field.addEventListener('input', () => {
+    saveField(field);
+    updateProgress();
+  });
+  field.addEventListener('change', () => {
+    saveField(field);
+    updateProgress();
+  });
+});
+
+// ── CHECKLIST ────────────────────────────────────────────────
+function initChecklist() {
+  const items = document.querySelectorAll('.check-item');
+  items.forEach((item, i) => {
+    if (checkStates[i]) item.classList.add('checked');
+  });
+  updateChecklistProgress();
+}
+
+function toggleCheck(index) {
+  const items = document.querySelectorAll('.check-item');
+  const item = items[index];
+  item.classList.toggle('checked');
+  checkStates[index] = item.classList.contains('checked');
+  localStorage.setItem('dsc_checks', JSON.stringify(checkStates));
+  updateChecklistProgress();
+}
+
+function updateChecklistProgress() {
+  const items = document.querySelectorAll('.check-item');
+  const done = Array.from(items).filter(i => i.classList.contains('checked')).length;
+  const total = items.length;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById('checklistText').textContent = `${done} de ${total} concluídas`;
+  document.getElementById('checklistPct').textContent = pct + '%';
+}
+
+// ── FILE UPLOAD ──────────────────────────────────────────────
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+function getFileIcon(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  if (['jpg','jpeg','png','webp','gif','svg'].includes(ext)) return '🖼️';
+  if (ext === 'pdf') return '📄';
+  if (['doc','docx'].includes(ext)) return '📝';
+  return '📎';
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function addFileToList(name, size) {
+  const list = document.getElementById('filesList');
+  const item = document.createElement('div');
+  item.className = 'file-item';
+  item.innerHTML = `
+    <div class="file-item-icon">${getFileIcon(name)}</div>
+    <span class="file-item-name">${name}</span>
+    <span class="file-item-size">${size}</span>
+    <button class="file-remove" onclick="removeFile(this)" title="Remover">×</button>
+  `;
+  list.appendChild(item);
+}
+
+function removeFile(btn) {
+  btn.closest('.file-item').remove();
+  toast('Arquivo removido', 'default');
+}
+
+fileInput.addEventListener('change', e => {
+  Array.from(e.target.files).forEach(f => {
+    addFileToList(f.name, formatSize(f.size));
+    toast(`"${f.name}" adicionado`, 'success');
+  });
+});
+
+dropZone.addEventListener('dragover', e => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  Array.from(e.dataTransfer.files).forEach(f => {
+    addFileToList(f.name, formatSize(f.size));
+    toast(`"${f.name}" adicionado`, 'success');
+  });
+});
+
+// ── SUMMARY ──────────────────────────────────────────────────
+function getData() {
+  const out = {};
+  document.querySelectorAll('[data-key]').forEach(f => {
+    if (f.value && f.value !== 'Selecione') out[f.dataset.key] = f.value;
+  });
+  return out;
+}
+
+const fieldLabels = {
+  nome_responsavel: 'Nome do Responsável',
+  email: 'E-Mail',
+  telefone: 'Número para Contato',
+  cidade_estado: 'Cidade e Estado',
+  instagram: 'Instagram',
+  data_evento: 'Data do Evento',
+  nome_crianca: 'Nome da Criança / Bebê',
+  apelido: 'Apelido',
+  iniciais: 'Iniciais',
+  sexo: 'Sexo',
+  idade: 'Idade que vai completar',
+  detalhe_crianca: 'Detalhe especial da criança',
+  nome_identidade: 'Nome/palavra principal da identidade',
+  monograma: 'Monograma',
+  mascote: 'Mascote na identidade',
+  frase: 'Frase / versículo / mensagem',
+  elementos_obrigatorios: 'Elementos obrigatórios',
+  tema: 'Tema geral da festa',
+  estilo: 'Estilo desejado',
+  tipo_festa: 'Tipo de festa',
+  cores_preferidas: 'Cores preferidas',
+  cores_evitar: 'Cores a evitar',
+  tipografia: 'Tipografia desejada',
+  inspiracao_marca: 'Marca / estilo de inspiração',
+  referencias_visuais: 'Referências visuais',
+  sensacoes: 'Sensações desejadas',
+  uso_identidade: 'Onde usar a identidade',
+  simbolos: 'Símbolos a incluir',
+  versoes_adaptaveis: 'Versões adaptáveis',
+  permite_stories: 'Permite postagem nos stories',
+  permite_redes: 'Permite compartilhamento nas redes',
+  observacoes: 'Observações finais',
+  link_pinterest: 'Link Pinterest',
+  link_drive: 'Link Drive',
+  outros_links: 'Outros links',
+};
+
+const sectionMap = {
+  nome_responsavel: 1, email: 1, telefone: 1, cidade_estado: 1, instagram: 1, data_evento: 1,
+  nome_crianca: 2, apelido: 2, iniciais: 2, sexo: 2, idade: 2, detalhe_crianca: 2,
+  nome_identidade: 3, monograma: 3, mascote: 3, frase: 3, elementos_obrigatorios: 3,
+  tema: 3, estilo: 3, tipo_festa: 3, cores_preferidas: 3, cores_evitar: 3,
+  tipografia: 3, inspiracao_marca: 3, referencias_visuais: 3, sensacoes: 3,
+  uso_identidade: 3, simbolos: 3, versoes_adaptaveis: 3, permite_stories: 3,
+  permite_redes: 3, observacoes: 3,
+  link_pinterest: 4, link_drive: 4, outros_links: 4,
+};
+
+function generateSummary() {
+  const data = getData();
+  const box = document.getElementById('summaryBox');
+
+  if (Object.keys(data).length === 0) {
+    toast('Nenhum campo preenchido ainda', 'error');
+    return;
+  }
+
+  let text = '✨ BRIEFING — DUDA STUDIO CRIATIVO ✨\n';
+  text += '═'.repeat(46) + '\n\n';
+
+  const sections = {
+    1: { title: '📋 INFORMAÇÕES GERAIS', keys: [] },
+    2: { title: '👶 SOBRE A CRIANÇA / BEBÊ', keys: [] },
+    3: { title: '🎉 IDENTIDADE VISUAL DA FESTA', keys: [] },
+    4: { title: '🔗 REFERÊNCIAS E LINKS', keys: [] },
+  };
+
+  Object.entries(data).forEach(([key, val]) => {
+    const sec = sectionMap[key];
+    if (sec && sections[sec]) sections[sec].keys.push({ key, val });
+  });
+
+  Object.values(sections).forEach(sec => {
+    if (sec.keys.length === 0) return;
+    text += sec.title + '\n';
+    text += '─'.repeat(36) + '\n';
+    sec.keys.forEach(({ key, val }) => {
+      text += `${fieldLabels[key] || key}:\n${val}\n\n`;
+    });
+  });
+
+  text += '═'.repeat(46) + '\n';
+  text += 'Gerado via DUDA STUDIO CRIATIVO Dashboard';
+
+  box.className = 'summary-box';
+  box.textContent = text;
+  toast('Resumo gerado com sucesso!', 'success');
+}
+
+function copySummary() {
+  const box = document.getElementById('summaryBox');
+  const text = box.textContent;
+  if (box.classList.contains('empty')) {
+    toast('Gere o resumo primeiro', 'error');
+    return;
+  }
+  navigator.clipboard.writeText(text).then(() => {
+    toast('Copiado para a área de transferência!', 'success');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast('Copiado!', 'success');
+  });
+}
+
+function sendWhatsApp() {
+  const box = document.getElementById('summaryBox');
+  if (box.classList.contains('empty')) {
+    generateSummary();
+    setTimeout(() => {
+      const text = document.getElementById('summaryBox').textContent;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }, 200);
+    return;
+  }
+  const text = box.textContent;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+function exportTxt() {
+  const box = document.getElementById('summaryBox');
+  if (box.classList.contains('empty')) {
+    generateSummary();
+    setTimeout(exportTxt, 300);
+    return;
+  }
+  const text = box.textContent;
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'briefing-duda-studio.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Arquivo exportado!', 'success');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg, type = 'default') {
+  const container = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type !== 'default' ? ' ' + type : '');
+
+  const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+  t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  container.appendChild(t);
+
+  setTimeout(() => {
+    t.style.animation = 'toastOut .3s ease forwards';
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+loadFields();
+initChecklist();
+updateProgress();
+</script>
+</body>
+</html>
